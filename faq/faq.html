@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Frequently Asked Questions | The Babyland</title>
+    <meta name="description"
+        content="Answers to common questions about Babyland, the app, wellness journeys, IRA and support.">
+    <meta name="theme-color" content="#fbf4f3">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --ink: #382e2c;
+            --muted: #6d6260;
+            --pink: #de848f;
+            --pink-dark: #b65f6b;
+            --blush: #fcedf0;
+            --line: #efe1de;
+            --shadow: 0 18px 48px rgba(102, 76, 72, .08);
+            --max: 1180px
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            background: #fffcfa;
+            color: var(--ink);
+            font-family: 'DM Sans', sans-serif;
+            line-height: 1.55
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: Manrope, sans-serif;
+            line-height: 1.12;
+            letter-spacing: -.04em;
+            margin: 0
+        }
+
+        p {
+            margin: 0;
+            color: var(--muted)
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .wrap {
+            width: min(var(--max), calc(100% - 48px));
+            margin: auto
+        }
+
+        .site-header {
+            height: 88px;
+            display: flex;
+            align-items: center;
+            background: rgba(255, 252, 250, .9);
+            backdrop-filter: blur(14px);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            border-bottom: 1px solid #f1e5e3
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 215px
+        }
+
+        .brand img {
+            width: 66px;
+            height: 66px;
+            object-fit: contain
+        }
+
+        .brand-copy {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.15
+        }
+
+        .brand-copy strong {
+            font: 700 1.38rem Georgia, serif;
+            color: #d67684
+        }
+
+        .brand-copy small {
+            font-size: .68rem;
+            color: #b58c76;
+            text-align: center;
+            letter-spacing: .04em
+        }
+
+        .navlinks {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            font-size: .9rem;
+            font-weight: 600
+        }
+
+        .navlinks a:hover,
+        .navlinks a[aria-current="page"] {
+            color: var(--pink-dark)
+        }
+
+        .nav-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 22px;
+            border-radius: 999px;
+            background: linear-gradient(120deg, #dc7e8e 0%, #e4977e 100%);
+            color: #fff;
+            font-weight: 700;
+            white-space: nowrap;
+            box-shadow: 0 10px 24px rgba(220, 126, 142, .26)
+        }
+
+        .nav-cta:hover {
+            background: linear-gradient(120deg, #cf6f80 0%, #da876d 100%)
+        }
+
+        .menu-btn {
+            display: none;
+            border: 0;
+            background: #faecef;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px
+        }
+
+        .menu-btn svg {
+            display: block;
+            width: 22px;
+            height: 22px;
+            overflow: visible
+        }
+
+        .menu-btn line {
+            stroke: var(--ink);
+            stroke-width: 2;
+            stroke-linecap: round;
+            transform-box: fill-box;
+            transform-origin: center;
+            transition: transform .22s ease, opacity .18s ease
+        }
+
+        .menu-btn.is-open line:first-child {
+            transform: translateY(7px) rotate(45deg)
+        }
+
+        .menu-btn.is-open line:nth-child(2) {
+            opacity: 0
+        }
+
+        .menu-btn.is-open line:last-child {
+            transform: translateY(-7px) rotate(-45deg) scaleX(1.285714)
+        }
+
+        .faq-hero {
+            padding: 84px 0 58px;
+            text-align: center;
+            background: radial-gradient(circle at 14% 24%, rgba(250, 224, 229, .72) 0, transparent 48%), radial-gradient(circle at 86% 62%, rgba(224, 241, 232, .85) 0, transparent 50%), linear-gradient(110deg, #f9eaee 0%, #fcf7f4 50%, #ebf4f0 100%)
+        }
+
+        .faq-hero h1 {
+            font-size: clamp(2.45rem, 5vw, 4rem);
+            margin: 0 0 17px
+        }
+
+        .faq-hero p {
+            max-width: 700px;
+            margin: auto;
+            font-size: 1.1rem;
+            line-height: 1.6
+        }
+
+        .faq-content {
+            padding: 18px 0 68px
+        }
+
+        .faq-category {
+            max-width: 850px;
+            margin: 0 auto 34px
+        }
+
+        .faq-category h2 {
+            font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+            margin: 0 0 14px;
+            color: var(--ink)
+        }
+
+        .faq-item {
+            margin: 0 0 10px;
+            border: 1px solid #efe1de;
+            border-radius: 18px;
+            background: #fdf9f8;
+            box-shadow: 0 8px 26px rgba(102, 76, 72, .045);
+            overflow: hidden
+        }
+
+        .faq-question {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 18px 20px;
+            border: 0;
+            background: transparent;
+            color: var(--ink);
+            font: 600 1rem/1.45 'DM Sans', sans-serif;
+            text-align: left;
+            cursor: pointer
+        }
+
+        .faq-question:focus-visible {
+            outline: 3px solid rgba(220, 126, 142, .42);
+            outline-offset: -3px;
+            border-radius: 18px
+        }
+
+        .faq-question::after {
+            content: "+";
+            flex: 0 0 auto;
+            color: var(--pink-dark);
+            font-size: 1.6rem;
+            font-weight: 400;
+            line-height: 1;
+            transition: transform .22s ease
+        }
+
+        .faq-item.is-open .faq-question::after {
+            transform: rotate(45deg)
+        }
+
+        .faq-answer {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows .28s ease
+        }
+
+        .faq-item.is-open .faq-answer {
+            grid-template-rows: 1fr
+        }
+
+        .faq-answer-inner {
+            min-height: 0;
+            overflow: hidden
+        }
+
+        .faq-answer p {
+            padding: 0 20px 19px;
+            font-size: .94rem;
+            line-height: 1.65
+        }
+
+        .play-store-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin: 0 2px;
+            padding: 3px 10px;
+            border: 1px solid #ecdcd9;
+            border-radius: 999px;
+            background: #fcedf0;
+            color: var(--pink-dark);
+            font-weight: 700;
+            line-height: 1.4;
+            vertical-align: middle;
+            white-space: nowrap;
+            transition: background .18s ease, border-color .18s ease
+        }
+
+        .play-store-link:hover {
+            background: #fae0e5;
+            border-color: #e2c3c0
+        }
+
+        .play-store-link:focus-visible {
+            outline: 3px solid rgba(220, 126, 142, .42);
+            outline-offset: 2px
+        }
+
+        .play-store-link svg {
+            width: 16px;
+            height: 16px;
+            flex: 0 0 auto
+        }
+
+        .site-footer {
+            background: linear-gradient(180deg, #fbf4f4 0%, #f2f7f4 100%);
+            border-top: 1px solid #eadcd8;
+            color: var(--ink);
+            padding: 50px 0 24px;
+            margin-top: 35px
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1fr;
+            gap: 35px
+        }
+
+        .footer-brand {
+            display: flex;
+            gap: 12px;
+            align-items: center
+        }
+
+        .footer-brand img {
+            width: 74px;
+            height: 74px;
+            object-fit: contain;
+            background: #fff;
+            border: 1px solid #eeded9;
+            border-radius: 15px
+        }
+
+        .footer-brand strong {
+            font: 700 1.35rem Georgia, serif;
+            color: #d67684
+        }
+
+        .site-footer p,
+        .site-footer a {
+            color: #655a58;
+            font-size: .86rem
+        }
+
+        .site-footer a:hover {
+            color: var(--pink-dark)
+        }
+
+        .site-footer h3 {
+            font-size: .95rem;
+            margin-bottom: 15px;
+            letter-spacing: 0;
+            color: var(--ink)
+        }
+
+        .footer-links {
+            display: grid;
+            gap: 10px
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #e6d8d4;
+            margin-top: 32px;
+            padding-top: 18px;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            color: #7c706d;
+            font-size: .78rem
+        }
+
+        @media(max-width:980px) {
+            .navlinks {
+                gap: 15px;
+                font-size: .82rem
+            }
+
+            .brand {
+                min-width: auto
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+        @media(max-width:720px) {
+            .wrap {
+                width: min(100% - 32px, var(--max))
+            }
+
+            .site-header {
+                height: 72px
+            }
+
+            .brand img {
+                width: 52px;
+                height: 52px
+            }
+
+            .brand-copy strong {
+                font-size: 1.1rem
+            }
+
+            .navlinks {
+                display: none;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                right: 0;
+                background: #fff;
+                padding: 20px 24px;
+                box-shadow: var(--shadow);
+                flex-direction: column;
+                align-items: flex-start
+            }
+
+            .navlinks.open {
+                display: flex
+            }
+
+            .nav-cta {
+                display: none
+            }
+
+            .menu-btn {
+                display: grid;
+                place-items: center
+            }
+
+            .faq-hero {
+                padding: 58px 0 42px
+            }
+
+            .faq-hero h1 {
+                font-size: clamp(2.25rem, 8vw, 3rem)
+            }
+
+            .faq-hero p {
+                font-size: 1rem
+            }
+
+            .faq-content {
+                padding: 8px 0 50px
+            }
+
+            .faq-category {
+                margin-bottom: 27px
+            }
+
+            .faq-item {
+                border-radius: 16px
+            }
+
+            .faq-question {
+                padding: 16px;
+                font-size: .94rem
+            }
+
+            .faq-answer p {
+                padding: 0 16px 16px;
+                font-size: .9rem
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 25px
+            }
+
+            .footer-grid>div:first-child {
+                grid-column: 1/-1
+            }
+
+            .footer-bottom {
+                flex-direction: column
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition: none !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="wrap nav">
+            <a class="brand" href="../index.html#home" aria-label="The Babyland home">
+                <img src="../assets/babyland-logo.png" alt="The Babyland kangaroo logo">
+                <span class="brand-copy"><strong>TheBabyland</strong><small>We Add Love</small></span>
+            </a>
+            <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+                <a href="../index.html#home">Home</a>
+                <a href="../index.html#app">The Babyland App</a>
+                <a href="../index.html#about">About Us</a>
+                <a href="faq.html" aria-current="page">FAQ</a>
+                <a href="../index.html#contact">Contact</a>
+            </nav>
+            <a class="nav-cta" href="../index.html#download">Get the App <span aria-hidden="true">↗</span></a>
+            <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <line x1="3" y1="4" x2="21" y2="4"></line>
+                    <line x1="7" y1="12" x2="17" y2="12"></line>
+                    <line x1="5" y1="20" x2="19" y2="20"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+    <main>
+        <section class="faq-hero">
+            <div class="wrap">
+                <h1>Frequently Asked Questions</h1>
+                <p>Everything you need to know about Babyland and your wellness journey.</p>
+            </div>
+        </section>
+        <div class="faq-content wrap">
+            <section class="faq-category" aria-labelledby="about-babyland">
+                <h2 id="about-babyland">About Babyland</h2>
+                <article class="faq-item">
+                    <button class="faq-question" id="q-about-1" aria-expanded="false" aria-controls="a-about-1">What is
+                        Babyland?</button>
+                    <div class="faq-answer" id="a-about-1" role="region" aria-labelledby="q-about-1" aria-hidden="true">
+                        <div class="faq-answer-inner">
+                            <p>Babyland is a women's health and child wellness platform that brings digital wellness
+                                tools and information for cycle health, pregnancy, postpartum recovery, and child
+                                wellbeing together.</p>
+                        </div>
+                    </div>
+                </article>
+                <article class="faq-item">
+                    <button class="faq-question" id="q-about-2" aria-expanded="false" aria-controls="a-about-2">Who can
+                        use Babyland?</button>
+                    <div class="faq-answer" id="a-about-2" role="region" aria-labelledby="q-about-2" aria-hidden="true">
+                        <div class="faq-answer-inner">
+                            <p>Babyland describes support for women's health and child wellness across different life
+                                stages. Eligibility and age requirements have not been specified here; [add confirmed
+                                eligibility details].</p>
+                        </div>
+                    </div>
+                </article>
+            </section>
+            <section class="faq-category" aria-labelledby="the-app">
+                <h2 id="the-app">The Babyland App</h2>
+                <article class="faq-item">
+                    <button class="faq-question" id="q-app-1" aria-expanded="false" aria-controls="a-app-1">What
+                        features can I explore in the app?</button>
+                    <div class="faq-answer" id="a-app-1" role="region" aria-labelledby="q-app-1" aria-hidden="true">
+                        <div class="faq-answer-inner">
+                            <p>The website describes features such as cycle tracking, daily wellness logs, mood and
+                                wellbeing tools, pregnancy information and reminders, postpartum journaling, and a child
+                                vaccination tracker. Available tools may vary by app journey and account.</p>
+                        </div>
+                    </div>
+                </article>
+                <article class="faq-item">
+                    <button class="faq-question" id="q-app-2" aria-expanded="false" aria-controls="a-app-2">Where can I
+                        download the Babyland app?</button>
+                    <div class="faq-answer" id="a-app-2" role="region" aria-labelledby="q-app-2" aria-hidden="true">
+                        <div class="faq-answer-inner">
+                            <p>The Babyland app is available on <a class="play-store-link"
+                                    href="https://play.google.com/store/apps/details?id=com.thebabyland" target="_blank"
+                                    rel="noopener noreferrer" aria-label="Get Babyland on Google Play"><svg
+                                        viewBox="0 0 32 32" aria-hidden="true">
+                                        <path fill="#00D7FE"
+                                            d="M3.2 2.3 17 16 3.2 29.7c-.7-.5-1.1-1.3-1.1-2.5V4.8c0-1.2.4-2 1.1-2.5z" />
+                                        <path fill="#00F076" d="m3.2 2.3 17.4 9.9L17 16 3.2 2.3z" />
+                                        <path fill="#FF3A44"
+                                            d="m20.6 12.2 8.2 4.7c1.1.6 1.1 1.6 0 2.2l-8.2 4.7L17 16l3.6-3.8z" />
+                                        <path fill="#FFD700" d="m3.2 29.7 17.4-9.9L17 16 3.2 29.7z" />
+                                    </svg>Google Play</a>. On Android devices, this link opens the Babyland app listing
+                                in the Play Store.</p>
+                        </div>
+                    </div>
+                </article>
+                <article class="faq-item">
+                    <button class="faq-question" id="q-app-3" aria-expanded="false" aria-controls="a-app-3">Is the app
+                        free or subscription based?</button>
+                    <div class="faq-answer" id="a-app-3" role="region" aria-labelledby="q-app-3" aria-hidden="true">
+                        <div class="faq-answer-inner">
+                            <p>Pricing and subscription details have not been provided. [Add confirmed pricing and
+                                subscription information.]</p>
+                        </div>
+                    </div>
+                </article>
+            </section>
+            <section class="faq-category" aria-labelledby="pregnancy-post-pregnancy">
+                <h2 id="pregnancy-post-pregnancy">Pregnancy &amp; Post-Pregnancy</h2>
+                <article class="faq-item">
+                    <button class="faq-question" id="q-pregnancy-1" aria-expanded="false"
+                        aria-controls="a-pregnancy-1">What pregnancy support does Babyland offer?</button>
+                    <div class="faq-answer" id="a-pregnancy-1" role="region" aria-labelledby="q-pregnancy-1"
+                        aria-hidden="true">
+                        <div class="faq-answer-inner">
+                            <p>The website describes pregnancy-week information and reminders to help follow your
+                                journey. This information is for general wellness support and does not replace advice
+                                from a qualified healthcare professional.</p>
+                        </div>
+                    </div>
+                </article>
+                <article class="faq-item">
+                    <button class="faq-question" id="q-pregnancy-2" aria-expanded="false"
+                        aria-controls="a-pregnancy-2">What tools are available after pregnancy?</button>
+                    <div class="faq-answer" id="a-pregnancy-2" role="region" aria-labelledby="q-pregnancy-2"
+                        aria-hidden="true">
+                        <div class="faq-answer-inner">
+                            <p>The website describes a postpartum journal and tools for routines and wellbeing. Specific
+                                availability may vary by app journey and account.</p>
+                        </div>
+                    </div>
+                </article>
+            </section>
+            <section class="faq-category" aria-labelledby="womens-health">
+                <h2 id="womens-health">Women's Health &amp; Wellness</h2>
+                <article class="faq-item">
+                    <button class="faq-question" id="q-womens-health-1" aria-expanded="false"
+                        aria-controls="a-womens-health-1">Can I track my cycle and everyday wellbeing?</button>
+                    <div class="faq-answer" id="a-womens-health-1" role="region" aria-labelledby="q-womens-health-1"
+                        aria-hidden="true">
+                        <div class="faq-answer-inner">
+                            <p>The website describes cycle tracking, daily wellness logs, and mood and wellbeing tools.
+                                Available features may vary by app journey and account.</p>
+                        </div>
+                    </div>
+                </article>
+                <article class="faq-item">
+                    <button class="faq-question" id="q-womens-health-2" aria-expanded="false"
+                        aria-controls="a-womens-health-2">Can Babyland diagnose a health condition?</button>
+                    <div class="faq-answer" id="a-womens-health-2" role="region" aria-labelledby="q-womens-health-2"
+                        aria-hidden="true">
+                        <div class="faq-answer-inner">
+                            <p>No. Babyland's IRA feature does not diagnose conditions or replace advice from a
+                                qualified healthcare professional. Please speak with a healthcare professional about
+                                personal health concerns.</p>
+                        </div>
+                    </div>
+                </article>
+            </section>
+            <section class="faq-category" aria-labelledby="ira-companion">
+                <h2 id="ira-companion">IRA - AI Health Companion</h2>
+                <article class="faq-item">
+                    <button class="faq-question" id="q-ira-1" aria-expanded="false" aria-controls="a-ira-1">What is
+                        IRA?</button>
+                    <div class="faq-answer" id="a-ira-1" role="region" aria-labelledby="q-ira-1" aria-hidden="true">
+                        <div class="faq-answer-inner">
+                            <p>IRA is Babyland's AI wellness companion. It can help you explore health information and
+                                find your way around Babyland's wellness tools.</p>
+                        </div>
+                    </div>
+                </article>
+                <article class="faq-item">
+                    <button class="faq-question" id="q-ira-2" aria-expanded="false" aria-controls="a-ira-2">Can IRA
+                        provide a diagnosis or replace a doctor?</button>
+                    <div class="faq-answer" id="a-ira-2" role="region" aria-labelledby="q-ira-2" aria-hidden="true">
+                        <div class="faq-answer-inner">
+                            <p>No. IRA is an AI support feature, not a medical professional. It does not diagnose
+                                conditions or replace advice from a qualified healthcare professional.</p>
+                        </div>
+                    </div>
+                </article>
+                <article class="faq-item">
+                    <button class="faq-question" id="q-ira-3" aria-expanded="false" aria-controls="a-ira-3">What
+                        personal information does IRA use?</button>
+                    <div class="faq-answer" id="a-ira-3" role="region" aria-labelledby="q-ira-3" aria-hidden="true">
+                        <div class="faq-answer-inner">
+                            <p>Please refer to Babyland's approved privacy information for details about data handling.
+                                [Add a verified description and privacy-policy link.]</p>
+                        </div>
+                    </div>
+                </article>
+            </section>
+            <section class="faq-category" aria-labelledby="account-support">
+                <h2 id="account-support">Account &amp; Technical Support</h2>
+                <article class="faq-item">
+                    <button class="faq-question" id="q-account-1" aria-expanded="false" aria-controls="a-account-1">How
+                        do I create an account or reset my password?</button>
+                    <div class="faq-answer" id="a-account-1" role="region" aria-labelledby="q-account-1"
+                        aria-hidden="true">
+                        <div class="faq-answer-inner">
+                            <p>Verified account setup and password reset steps have not been provided. [Add the
+                                confirmed instructions or link to in-app support.]</p>
+                        </div>
+                    </div>
+                </article>
+                <article class="faq-item">
+                    <button class="faq-question" id="q-account-2" aria-expanded="false" aria-controls="a-account-2">What
+                        should I do if I have a technical issue?</button>
+                    <div class="faq-answer" id="a-account-2" role="region" aria-labelledby="q-account-2"
+                        aria-hidden="true">
+                        <div class="faq-answer-inner">
+                            <p>For technical support, contact [add the verified Babyland support email or contact link].
+                            </p>
+                        </div>
+                    </div>
+                </article>
+                <article class="faq-item">
+                    <button class="faq-question" id="q-account-3" aria-expanded="false" aria-controls="a-account-3">How
+                        can I request account or personal-data help?</button>
+                    <div class="faq-answer" id="a-account-3" role="region" aria-labelledby="q-account-3"
+                        aria-hidden="true">
+                        <div class="faq-answer-inner">
+                            <p>The account and personal-data request process has not been provided. [Add the verified
+                                process and relevant policy link.]</p>
+                        </div>
+                    </div>
+                </article>
+            </section>
+        </div>
+    </main>
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand"><img src="../assets/babyland-logo.png" alt="">
+                        <div><strong>TheBabyland</strong>
+                            <p>Women's Health. Child Wellness.<br>Connected Care.</p>
+                        </div>
+                    </div>
+                    <p style="margin-top:17px;max-width:300px">A connected women's health and child wellness platform.
+                        We Add Love.</p>
+                </div>
+                <div>
+                    <h3>Explore</h3>
+                    <div class="footer-links"><a href="../index.html#app">The Babyland App</a><a
+                            href="../index.html#ecosystem">Our Ecosystem</a><a href="../index.html#ira">IRA AI
+                            Companion</a><a href="../index.html#about">About Us</a></div>
+                </div>
+                <div>
+                    <h3>Wellness journeys</h3>
+                    <div class="footer-links"><a href="../index.html#women">Cycle &amp; Wellness</a><a
+                            href="../index.html#pregnancy">Pregnancy</a><a
+                            href="../index.html#postpartum">Post-Pregnancy</a><a href="../index.html#ecosystem">Child
+                            Wellness</a></div>
+                </div>
+                <div>
+                    <h3>Get in touch</h3>
+                    <div class="footer-links"><a href="mailto:support@thebabyland.in">support@thebabyland.in</a><a
+                            href="../index.html#contact">Partnerships</a><a href="../index.html#contact">App
+                            support</a><a href="../index.html#contact">Contact</a></div>
+                </div>
+            </div>
+            <div class="footer-bottom"><span>&copy; <span id="year"></span> The Babyland - Nurturaa Healthtech Pvt.
+                    Ltd.</span><span>Privacy Policy &middot; Terms &amp; Conditions &middot; Medical Disclaimer</span>
+            </div>
+        </div>
+    </footer>
+    <script>
+        const menu = document.getElementById('menuBtn'), nav = document.getElementById('navlinks');
+        menu.addEventListener('click', () => { const open = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', open ? 'true' : 'false'); menu.classList.toggle('is-open', open) });
+        nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); menu.classList.remove('is-open') }));
+        document.getElementById('year').textContent = new Date().getFullYear();
+        document.querySelectorAll('.faq-question').forEach(button => button.addEventListener('click', () => { const open = button.getAttribute('aria-expanded') !== 'true'; button.setAttribute('aria-expanded', open ? 'true' : 'false'); button.closest('.faq-item').classList.toggle('is-open', open); document.getElementById(button.getAttribute('aria-controls')).setAttribute('aria-hidden', open ? 'false' : 'true') }));
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/ScrollTrigger.min.js"></script>
+    <script src="../assets/scroll-reveal.js"></script>
+</body>
+
+</html>
